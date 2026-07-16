@@ -28,11 +28,16 @@ class Noiser(nn.Module):
                 self.noise_layers.append(layer)
         # self.noise_layers = nn.Sequential(*noise_layers)
 
+    
     def forward(self, encoded_and_cover):
-        random_noise_layer = np.random.choice(self.noise_layers, 1)[0]
-        "If you want to use specific noise, you can set it like this. " 
-        "self.noise_layers[i](encoded_and_cover)"
-        # print(random_noise_layer)
-        return random_noise_layer(encoded_and_cover)
+        """
+        Evaluation mode:
+        If one attack is supplied (jpeg / gaussian / resize / cropout ...),
+        always apply that attack.
+        Otherwise use Identity.
+        """
 
+        if len(self.noise_layers) > 1:
+            return self.noise_layers[1](encoded_and_cover)
 
+        return self.noise_layers[0](encoded_and_cover)
