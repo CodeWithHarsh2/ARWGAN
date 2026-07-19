@@ -2,9 +2,9 @@
 
 set -e
 
-CHECKPOINT="/workspace/checkpoints/epoch_100.pth"
-OPTIONS="/workspace/runs/depthwise_arwgan 2026.07.14--10-45-43/options-and-config.pickle"
-DATASET="/workspace/imagenet-mini/val"
+CHECKPOINT="/kaggle/input/datasets/harshtayal2026/checkpoints/checkpoints/epoch_100.pth"
+OPTIONS="/kaggle/input/datasets/harshtayal2026/checkpoints/options-and-config.pickle"
+DATASET="/kaggle/input/datasets/ifigotin/imagenetmini-1000"
 
 mkdir -p results
 
