@@ -45,11 +45,28 @@ def tensor_to_image(tensor):
     return np.clip(image, 0, 255).astype(np.uint8)
 
 
-def save_images(original_images, watermarked_images, epoch, folder, resize_to=None):
-    images = original_images[:original_images.shape[0], :, :, :].cpu()
-    watermarked_images = watermarked_images[:watermarked_images.shape[0], :, :, :].cpu()
+# def save_images(original_images, watermarked_images, epoch, folder, resize_to=None):
+#     images = original_images[:original_images.shape[0], :, :, :].cpu()
+#     watermarked_images = watermarked_images[:watermarked_images.shape[0], :, :, :].cpu()
 
-    # scale values to range [0, 1] from original range of [-1, 1]
+#     # scale values to range [0, 1] from original range of [-1, 1]
+#     images = (images + 1) / 2
+#     watermarked_images = (watermarked_images + 1) / 2
+
+#     if resize_to is not None:
+#         images = F.interpolate(images, size=resize_to)
+#         watermarked_images = F.interpolate(watermarked_images, size=resize_to)
+
+#     stacked_images = torch.cat([images, watermarked_images], dim=0)
+#     filename = os.path.join(folder, 'epoch-{}.png'.format(epoch))
+#     torchvision.utils.save_image(stacked_images, filename, original_images.shape[0], normalize=False)
+
+def save_images(original_images, watermarked_images, epoch, folder, resize_to=None):
+    import traceback
+
+    images = original_images.cpu()
+    watermarked_images = watermarked_images.cpu()
+
     images = (images + 1) / 2
     watermarked_images = (watermarked_images + 1) / 2
 
@@ -58,8 +75,30 @@ def save_images(original_images, watermarked_images, epoch, folder, resize_to=No
         watermarked_images = F.interpolate(watermarked_images, size=resize_to)
 
     stacked_images = torch.cat([images, watermarked_images], dim=0)
-    filename = os.path.join(folder, 'epoch-{}.png'.format(epoch))
-    torchvision.utils.save_image(stacked_images, filename, original_images.shape[0], normalize=False)
+
+    filename = os.path.join(folder, f"epoch-{epoch}.png")
+
+    print("Saving to:", filename)
+    print("Stacked shape:", stacked_images.shape)
+    print("nrow:", images.shape[0])
+
+    try:
+        torchvision.utils.save_image(
+            stacked_images,
+            filename,
+            nrow=images.shape[0],
+            normalize=False
+        )
+        print("Image saved successfully.")
+    except Exception:
+        traceback.print_exc()
+
+
+
+
+
+
+
 def sorted_nicely(l):
     """ Sort the given iterable in the way that humans expect."""
     convert = lambda text: int(text) if text.isdigit() else text
