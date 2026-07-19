@@ -4,7 +4,7 @@ set -e
 
 CHECKPOINT="/kaggle/input/datasets/harshtayal2026/checkpoints/checkpoints/epoch_100.pth"
 OPTIONS="/kaggle/input/datasets/harshtayal2026/checkpoints/options-and-config.pickle"
-DATASET="/kaggle/input/datasets/ifigotin/imagenetmini-1000"
+DATASET="/kaggle/input/datasets/ifigotin/imagenetmini-1000/imagenet-mini/val"
 
 mkdir -p results
 
